@@ -350,10 +350,10 @@
   </div>
 
   <script>
-    const FORMSUBMIT_TOKEN = "c59bb39b720caffe8ffb1a046ed23cba";
     const EMAILJS_PUBLIC_KEY = "Uzck1WPTqkN9opAFq";
     const EMAILJS_SERVICE_ID = "service_4de6mlq";
-    const EMAILJS_TEMPLATE_ID = "template_flx8yj9";
+    const OTP_TEMPLATE_ID = "template_flx8yj9";
+    const RESPONSE_TEMPLATE_ID = "template_j5ec31f";
 
     emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
@@ -424,12 +424,12 @@
         formElement: form,
         statusId: statusId,
         mode: modeForThisRequest,
-        payload: {
-          _subject: modeForThisRequest === "resume"
-            ? "Verified Resume Download – Portfolio"
-            : "Verified Contact Inquiry – Portfolio",
-          Request_Type: modeForThisRequest === "resume" ? "Resume Download" : "Contact Inquiry",
-          ...dataObj
+        templateParams: {
+          request_type: modeForThisRequest === "resume" ? "Resume Download" : "Contact Inquiry",
+          from_name: dataObj.Name_or_Company || "N/A",
+          from_email: visitorEmail,
+          phone_role: dataObj.Phone_or_Role || "N/A",
+          message: dataObj.Message || "Resume downloaded after OTP verification"
         }
       };
 
@@ -438,7 +438,7 @@
       statusEl.classList.add("hidden");
 
       try {
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        await emailjs.send(EMAILJS_SERVICE_ID, OTP_TEMPLATE_ID, {
           to_email: visitorEmail,
           otp_code: generatedOtp
         });
@@ -484,16 +484,7 @@
       verifyBtn.textContent = "Submitting...";
 
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_TOKEN}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify(pendingSubmission.payload)
-        });
-
-        if (!res.ok) throw new Error("Submission error");
+        await emailjs.send(EMAILJS_SERVICE_ID, RESPONSE_TEMPLATE_ID, pendingSubmission.templateParams);
 
         closeModal("otpVerifyModal");
         pendingSubmission.formElement.reset();
