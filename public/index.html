@@ -6,6 +6,7 @@
   <title>Akshay Shukla | Engineer - Operations Excellence & TPM</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     html { scroll-behavior: smooth; }
   </style>
@@ -13,7 +14,7 @@
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
 
   <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur text-white shadow-md">
+  <nav class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur text-white shadow-md">
     <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
       <a href="#" class="text-lg font-bold tracking-wide text-amber-400">AKSHAY SHUKLA</a>
       <div class="hidden md:flex space-x-6 text-sm font-medium">
@@ -28,36 +29,49 @@
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-20 px-4">
-    <div class="max-w-5xl mx-auto">
-      <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-semibold px-3 py-1 rounded-full mb-4">
-        Certified Six Sigma Green Belt • JIPM TPM Practitioner
-      </span>
-      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">
-        Akshay Shukla
-      </h1>
-      <h2 class="text-xl md:text-2xl text-slate-300 font-medium mb-6">
-        Engineer – Operations Excellence | TPM • Lean • Kaizen • Six Sigma
-      </h2>
-      <p id="about" class="text-slate-300 max-w-3xl leading-relaxed mb-8">
-        Mechanical Engineer with 3+ years of experience in Operational Excellence, TPM, and Industrial Engineering across steel, aluminium, and heavy fabrication environments. Hands-on in driving JIPM TPM, Lean Manufacturing, Kaizen, 5S, and TQM initiatives to improve OEE, equipment reliability, and plant productivity. Skilled in RCA, CAPA, and data-driven problem solving using SAP PM/QM/MM, PPAP tools, Power BI, and Advanced Excel.
-      </p>
-      <div class="flex flex-wrap gap-3">
-        <a href="#contact" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold px-6 py-3 rounded-lg transition">
-          <i class="fas fa-envelope mr-2"></i>Get in Touch
-        </a>
-        <a href="https://linkedin.com/in/akshs1" target="_blank" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-6 py-3 rounded-lg transition">
-          <i class="fab fa-linkedin mr-2"></i>LinkedIn Profile
-        </a>
-        <a href="Akshay_Shukla_CV.pdf" download class="border border-slate-500 hover:border-amber-400 text-slate-200 hover:text-amber-300 font-semibold px-6 py-3 rounded-lg transition">
-          <i class="fas fa-file-pdf mr-2"></i>Download Resume
-        </a>
+  <!-- Hero Section (Phone & Email Hidden) -->
+  <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white py-16 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-10">
+      <div class="max-w-3xl">
+        <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+          Certified Six Sigma Green Belt • JIPM TPM Practitioner
+        </span>
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-3">
+          Akshay Shukla
+        </h1>
+        <h2 class="text-xl md:text-2xl text-slate-300 font-medium mb-6">
+          Engineer – Operations Excellence | TPM • Lean • Kaizen • Six Sigma
+        </h2>
+        <p id="about" class="text-slate-300 leading-relaxed mb-8">
+          Mechanical Engineer with 3+ years of experience in Operational Excellence, TPM, and Industrial Engineering across steel, aluminium, and heavy fabrication environments. Hands-on in driving JIPM TPM, Lean Manufacturing, Kaizen, 5S, and TQM initiatives to improve OEE, equipment reliability, and plant productivity. Skilled in RCA, CAPA, and data-driven problem solving using SAP PM/QM/MM, PPAP tools, Power BI, and Advanced Excel.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" onclick="openFormModal('inquiry')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold px-6 py-3 rounded-lg transition cursor-pointer">
+            <i class="fas fa-envelope mr-2"></i>Get in Touch
+          </button>
+          <a href="https://linkedin.com/in/akshs1" target="_blank" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-6 py-3 rounded-lg transition">
+            <i class="fab fa-linkedin mr-2"></i>LinkedIn Profile
+          </a>
+          <button type="button" onclick="openFormModal('resume')" class="border border-slate-500 hover:border-amber-400 text-slate-200 hover:text-amber-300 font-semibold px-6 py-3 rounded-lg transition cursor-pointer">
+            <i class="fas fa-file-pdf mr-2"></i>Download Resume
+          </button>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-6 text-sm text-slate-400">
+          <span><i class="fas fa-map-marker-alt text-amber-400 mr-2"></i>Rewa, Madhya Pradesh 486001, India</span>
+          <span><i class="fas fa-shield-alt text-amber-400 mr-2"></i>Direct Contact via OTP-Verified Form</span>
+        </div>
       </div>
-      <div class="mt-8 flex flex-wrap gap-6 text-sm text-slate-400">
-        <span><i class="fas fa-map-marker-alt text-amber-400 mr-2"></i>Rewa, Madhya Pradesh 486001, India</span>
-        <span><i class="fas fa-phone text-amber-400 mr-2"></i>+91-9200171426</span>
-        <span><i class="fas fa-envelope text-amber-400 mr-2"></i>akshayshukla392@gmail.com</span>
+
+      <!-- Top Profile Photo -->
+      <div class="shrink-0">
+        <div class="w-44 h-44 md:w-56 md:h-56 rounded-full p-1.5 bg-gradient-to-tr from-amber-400 to-amber-600 shadow-2xl overflow-hidden">
+          <img
+            src="profile.jpg"
+            alt="Akshay Shukla"
+            onerror="this.src='https://ui-avatars.com/api/?name=Akshay+Shukla&size=400&background=0f172a&color=fbbf24&bold=true';"
+            class="w-full h-full object-cover object-top rounded-full bg-slate-800"
+          />
+        </div>
       </div>
     </div>
   </header>
@@ -105,7 +119,6 @@
       <h3 class="text-2xl font-bold text-slate-900 border-l-4 border-amber-500 pl-3 mb-10">Professional Experience</h3>
 
       <div class="space-y-10 border-l-2 border-slate-300 ml-3 pl-6">
-        <!-- Role 1 -->
         <div class="relative">
           <span class="w-4 h-4 bg-amber-500 rounded-full absolute -left-[33px] top-1.5 ring-4 ring-white"></span>
           <div class="flex flex-wrap justify-between items-baseline gap-2">
@@ -123,7 +136,6 @@
           </ul>
         </div>
 
-        <!-- Role 2 -->
         <div class="relative">
           <span class="w-4 h-4 bg-slate-400 rounded-full absolute -left-[33px] top-1.5 ring-4 ring-white"></span>
           <div class="flex flex-wrap justify-between items-baseline gap-2">
@@ -141,7 +153,6 @@
           </ul>
         </div>
 
-        <!-- Role 3 -->
         <div class="relative">
           <span class="w-4 h-4 bg-slate-400 rounded-full absolute -left-[33px] top-1.5 ring-4 ring-white"></span>
           <div class="flex flex-wrap justify-between items-baseline gap-2">
@@ -265,28 +276,28 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
+  <!-- Bottom Contact Section (Phone & Email Hidden + OTP Required) -->
   <section id="contact" class="bg-slate-100 py-16 px-4 border-t border-slate-200">
     <div class="max-w-4xl mx-auto">
       <h3 class="text-2xl font-bold text-slate-900 border-l-4 border-amber-500 pl-3 mb-6">Contact</h3>
       <div class="grid md:grid-cols-2 gap-8 bg-white p-8 rounded-xl shadow-sm border border-slate-200">
         <div class="space-y-4 text-sm text-slate-700">
           <p class="text-base font-semibold text-slate-900">Open to Operational Excellence, TPM, Lean & Continuous Improvement opportunities.</p>
-          <p><i class="fas fa-envelope text-amber-600 w-6"></i> <a href="mailto:akshayshukla392@gmail.com" class="hover:underline">akshayshukla392@gmail.com</a></p>
-          <p><i class="fas fa-phone text-amber-600 w-6"></i> <a href="tel:+919200171426" class="hover:underline">+91-9200171426</a></p>
           <p><i class="fab fa-linkedin text-amber-600 w-6"></i> <a href="https://linkedin.com/in/akshs1" target="_blank" class="hover:underline">linkedin.com/in/akshs1</a></p>
           <p><i class="fas fa-map-marker-alt text-amber-600 w-6"></i> Rewa, Madhya Pradesh 486001, India</p>
+          <p class="text-xs text-slate-500 pt-2">For privacy and security, please verify your email via OTP to submit an inquiry or download the resume.</p>
         </div>
 
-        <!-- Firebase Firestore Contact Form -->
-        <form id="contactForm" class="space-y-3">
-          <input type="text" id="senderName" placeholder="Your Name / Company" required class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-amber-500">
-          <input type="email" id="senderEmail" placeholder="Your Email" required class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-amber-500">
-          <textarea id="senderMessage" rows="3" placeholder="Message" required class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-amber-500"></textarea>
-          <button type="submit" id="submitBtn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-lg text-sm transition">
-            Send Message
+        <!-- Bottom Contact Form with OTP Flow -->
+        <form id="bottomContactForm" class="space-y-3" onsubmit="initiateOtpFlow(event, this, 'bottom')">
+          <input type="text" name="Name_or_Company" placeholder="Your Name / Company" required class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-amber-500">
+          <input type="email" name="Email" placeholder="Your Email (OTP will be sent here)" required class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-amber-500">
+          <input type="text" name="Phone_or_Role" placeholder="Your Phone / Role / Opportunity" class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-amber-500">
+          <textarea name="Message" rows="3" placeholder="Message" required class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-amber-500"></textarea>
+          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-lg text-sm transition cursor-pointer">
+            Verify Email & Send Message
           </button>
-          <p id="formStatus" class="text-xs font-medium text-emerald-600 hidden"></p>
+          <p id="bottomStatus" class="text-xs font-medium hidden"></p>
         </form>
       </div>
     </div>
@@ -296,55 +307,217 @@
     © 2026 Akshay Shukla • Engineer – Operations Excellence
   </footer>
 
-  <!-- Firebase SDK (Configured for akshay-shukla-portfolio) -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  <!-- MODAL 1: Get in Touch / Download Resume Form -->
+  <div id="actionFormModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 relative">
+      <button type="button" onclick="closeModal('actionFormModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+      <h4 id="modalTitle" class="text-xl font-bold text-slate-900 mb-1">Get in Touch</h4>
+      <p id="modalSubtitle" class="text-xs text-slate-500 mb-4">Fill your details. An OTP will be sent to your email for verification.</p>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyCjgMMdYoRaykdastFinrfdlVGF0NArqn4",
-      authDomain: "akshay-shukla-portfolio.firebaseapp.com",
-      projectId: "akshay-shukla-portfolio",
-      storageBucket: "akshay-shukla-portfolio.firebasestorage.app",
-      messagingSenderId: "700406924588",
-      appId: "1:700406924588:web:0135a3f9ee9b4cab7c1889",
-      measurementId: "G-K95NTK4EZ9"
-    };
+      <form id="modalDynamicForm" onsubmit="initiateOtpFlow(event, this, 'modal')" class="space-y-3">
+        <input type="text" name="Name_or_Company" placeholder="Your Name / Company" required class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-amber-500">
+        <input type="email" name="Email" placeholder="Your Email (OTP will be sent here)" required class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-amber-500">
+        <input type="text" name="Phone_or_Role" placeholder="Your Phone / Organization / Role" required class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-amber-500">
+        <textarea id="modalMessageBox" name="Message" rows="3" placeholder="Message / Purpose" required class="w-full px-4 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-amber-500"></textarea>
+        <button id="modalSubmitBtn" type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold py-2.5 rounded-lg text-sm transition cursor-pointer">
+          Send OTP to Verify
+        </button>
+        <p id="modalStatus" class="text-xs font-medium hidden"></p>
+      </form>
+    </div>
+  </div>
 
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
-    const db = getFirestore(app);
+  <!-- MODAL 2: OTP Verification Popup -->
+  <div id="otpVerifyModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 relative text-center">
+      <button type="button" onclick="closeModal('otpVerifyModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+        <i class="fas fa-key"></i>
+      </div>
+      <h4 class="text-lg font-bold text-slate-900 mb-1">OTP Verification</h4>
+      <p id="otpSentNote" class="text-xs text-slate-600 mb-4">Enter the 6-digit OTP sent to your email.</p>
 
-    const form = document.getElementById("contactForm");
-    const statusText = document.getElementById("formStatus");
-    const submitBtn = document.getElementById("submitBtn");
+      <input id="otpInputBox" type="text" maxlength="6" placeholder="Enter 6-digit OTP" class="w-full text-center tracking-widest text-lg font-bold px-4 py-2.5 border border-slate-300 rounded-lg mb-3 focus:outline-none focus:border-amber-500">
+      <button id="verifyOtpBtn" type="button" onclick="verifyOtpAndComplete()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 rounded-lg text-sm transition cursor-pointer">
+        Verify & Submit
+      </button>
+      <p id="otpErrorText" class="text-xs font-medium text-red-600 mt-2 hidden"></p>
+    </div>
+  </div>
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+  <script>
+    const FORMSUBMIT_TOKEN = "e4996de7d6adfd5311cbc40fc47f94cd";
+    const EMAILJS_PUBLIC_KEY = "Uzck1WPTqkN9opAFq";
+    const EMAILJS_SERVICE_ID = "service_4de6mlq";
+    const EMAILJS_TEMPLATE_ID = "template_flx8yj9";
+
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+    let currentMode = "inquiry";
+    let generatedOtp = "";
+    let otpExpiry = 0;
+    let pendingSubmission = null;
+
+    function openFormModal(mode) {
+      currentMode = mode;
+      const titleEl = document.getElementById("modalTitle");
+      const subEl = document.getElementById("modalSubtitle");
+      const btnEl = document.getElementById("modalSubmitBtn");
+      const msgBox = document.getElementById("modalMessageBox");
+      const statusEl = document.getElementById("modalStatus");
+
+      statusEl.classList.add("hidden");
+      document.getElementById("modalDynamicForm").reset();
+
+      if (mode === "resume") {
+        titleEl.textContent = "Download Resume";
+        subEl.textContent = "Verify your email via OTP to unlock the resume download.";
+        btnEl.textContent = "Send OTP & Unlock Resume";
+        msgBox.placeholder = "Purpose / Role (Optional)";
+        msgBox.required = false;
+      } else {
+        titleEl.textContent = "Get in Touch";
+        subEl.textContent = "Verify your email via OTP to submit your message.";
+        btnEl.textContent = "Send OTP to Verify";
+        msgBox.placeholder = "How can we connect?";
+        msgBox.required = true;
+      }
+
+      document.getElementById("actionFormModal").classList.remove("hidden");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    function triggerResumeDownload() {
+      const link = document.createElement("a");
+      link.href = "Akshay_Shukla_CV.pdf";
+      link.download = "Akshay_Shukla_CV.pdf";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    async function initiateOtpFlow(event, form, source) {
+      event.preventDefault();
+      const statusId = source === "bottom" ? "bottomStatus" : "modalStatus";
+      const statusEl = document.getElementById(statusId);
+      const submitBtn = form.querySelector("button[type='submit']");
+      const originalText = submitBtn.innerHTML;
+
+      const formData = new FormData(form);
+      const dataObj = Object.fromEntries(formData.entries());
+      const visitorEmail = (dataObj.Email || "").trim();
+
+      if (!visitorEmail) return;
+
+      generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
+      otpExpiry = Date.now() + 5 * 60 * 1000;
+
+      const modeForThisRequest = source === "bottom" ? "bottom" : currentMode;
+      pendingSubmission = {
+        formElement: form,
+        statusId: statusId,
+        mode: modeForThisRequest,
+        payload: {
+          _subject: modeForThisRequest === "resume"
+            ? "Verified Resume Download – Portfolio"
+            : "Verified Contact Inquiry – Portfolio",
+          Request_Type: modeForThisRequest === "resume" ? "Resume Download" : "Contact Inquiry",
+          ...dataObj
+        }
+      };
+
       submitBtn.disabled = true;
-      submitBtn.textContent = "Sending...";
+      submitBtn.innerHTML = "Sending OTP...";
+      statusEl.classList.add("hidden");
 
       try {
-        await addDoc(collection(db, "messages"), {
-          name: document.getElementById("senderName").value,
-          email: document.getElementById("senderEmail").value,
-          message: document.getElementById("senderMessage").value,
-          createdAt: serverTimestamp()
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: visitorEmail,
+          otp_code: generatedOtp
         });
-        statusText.textContent = "Message sent successfully! Akshay will get back to you soon.";
-        statusText.classList.remove("hidden", "text-red-600");
-        statusText.classList.add("text-emerald-600");
-        form.reset();
+
+        document.getElementById("otpSentNote").textContent = `Enter the 6-digit OTP sent to ${visitorEmail}`;
+        document.getElementById("otpInputBox").value = "";
+        document.getElementById("otpErrorText").classList.add("hidden");
+
+        if (source === "modal") {
+          closeModal("actionFormModal");
+        }
+        document.getElementById("otpVerifyModal").classList.remove("hidden");
       } catch (err) {
-        statusText.textContent = "Error sending message. Please email akshayshukla392@gmail.com directly.";
-        statusText.classList.remove("hidden", "text-emerald-600");
-        statusText.classList.add("text-red-600");
+        statusEl.textContent = "Unable to send OTP right now. Please check email and try again.";
+        statusEl.className = "text-xs font-medium text-red-600 block";
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = "Send Message";
+        submitBtn.innerHTML = originalText;
       }
-    });
+    }
+
+    async function verifyOtpAndComplete() {
+      const entered = document.getElementById("otpInputBox").value.trim();
+      const errEl = document.getElementById("otpErrorText");
+      const verifyBtn = document.getElementById("verifyOtpBtn");
+
+      if (!pendingSubmission) return;
+
+      if (Date.now() > otpExpiry) {
+        errEl.textContent = "OTP expired. Please submit the form again.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      if (entered !== generatedOtp) {
+        errEl.textContent = "Invalid OTP. Please check your email and try again.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = "Submitting...";
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_TOKEN}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(pendingSubmission.payload)
+        });
+
+        if (!res.ok) throw new Error("Submission error");
+
+        closeModal("otpVerifyModal");
+        pendingSubmission.formElement.reset();
+
+        if (pendingSubmission.mode === "resume") {
+          triggerResumeDownload();
+          alert("Successfully submitted! Your resume download has started.");
+        } else {
+          const targetStatus = document.getElementById(pendingSubmission.statusId);
+          targetStatus.textContent = "Successfully submitted!";
+          targetStatus.className = "text-xs font-semibold text-emerald-600 block";
+          alert("Successfully submitted!");
+        }
+
+        generatedOtp = "";
+        pendingSubmission = null;
+      } catch (e) {
+        errEl.textContent = "Verification succeeded, but submission failed. Please try again.";
+        errEl.classList.remove("hidden");
+      } finally {
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = "Verify & Submit";
+      }
+    }
   </script>
 </body>
 </html>
